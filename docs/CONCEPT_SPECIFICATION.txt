@@ -1,0 +1,39 @@
+# Wallstreet Life concept pack
+
+11 flattened PNG visual concepts, generated with the built-in image generation tool.
+
+These are concept references, not production-ready tilesets, transparent assets, layered sources, aligned animations, functioning UI or integrated Godot scenes. Normalize pixel density, perspective and scale before production.
+
+Proposed foundation: 32x32 tiles, 32x48 character frames; warm cream, wood, teal, ochre, slate and green. Dimensions remain subject to a Godot prototype test.
+
+Corrections: UI board placeholder university names must become Northbridge College and City University. Charts, values, chess positions and cards are illustrative. Pose studies do not form complete animations. Map curves and building perspective need grid refinement.
+
+Next: produce a grid-aligned apartment and street slice, separate layered objects with transparent exports, collisions, interactions, occlusion and doors, and test a four-direction character.
+
+Generation prompts
+
+WALLSTREET LIFE original visual development for a Godot 4 top-down 2D life/career/finance RPG. Detailed crisp pixel art, coherent square pixel clusters, orthographic RPG view with visible front faces, no isometric diagonals. Cream, warm wood, muted teal, ochre, slate and leafy green palette. Modest student life progresses to professional luxury. Consistent human and furniture scale, readable accessible entrances and walkable layouts. No real logos, no watermark. Concept board, not production-ready assets. 
+
+01-universities
+Create a polished four-panel concept board: top left NORTHBRIDGE COLLEGE prestigious campus with grand stone buildings, landscaping, exclusive networking courtyard and recognizable gate; top right CITY UNIVERSITY affordable practical campus with library, dormitory and busy courtyard, geographically distinct architecture. Bottom left university interiors: lecture hall, classroom and computer lab as three readable cutaway spaces. Bottom right library, cafeteria, student lounge and administration as adjacent readable spaces. Each panel detailed and large enough to inspect. Campus paths separate from roads. Minimal accurate headings.
+
+02-corporate-interiors
+Create a four-panel corporate interior environment concept board. INVESTMENT BANK: formal reception, cubicle desks, conference room and private executive office. TRADING FLOOR: workstations with multiple monitors, shared market screens, research desks and collaborative space. TECHNOLOGY COMPANY: modern creative office and computer lab. OFFICE SUPPORT: elevator lobby, printer, water cooler, break room and financial research lab. Roofless orthographic cutaway rooms, generous clear walking aisles, consistent furniture scale. Screens show abstract charts. Distinct rooms and readable doorways. Minimal headings.
+
+03-recreation
+Create a four-panel recreation and social district concept board. Large top-left exterior recreation center with accessible entry, park, cafe, paths and seating. Top-right roofless recreation-center interior with distinct connected activity zones. Bottom-left close top-down game-space concept of chess table with complete board, contrasting pieces and seated visible opponent alongside poker table with cards, chips and opponents; virtual chips only. Bottom-right market-simulation activity area with interactive terminals, prices, order-book displays and financial strategy games. Visually distinguish activities, include comfortable social gathering space and park chess. Minimal headings.
+
+04-characters-animations
+Create a detailed character art direction and animation planning board, crisp readable pixel sprites on light neutral backdrop. Diverse genders, skin tones, hairstyles and ages: student, professor, recruiter, banker, trader, software engineer, executive, cafe worker, neighbor and pedestrian, individually visible and consistently proportioned. Separate customization strip showing hairstyles, skin palette, casual clothes, formal suit and accessories. Bottom half sequential pose studies of the SAME student character: four-direction idle and walking, sitting, studying, typing, talking, sleeping, eating, chess and poker play. Label groups simply. Preserve identity and clothing between directions. These are conceptual pose studies, do not imply engine-ready frame alignment.
+
+05-homes-objects
+Create a four-panel environment asset concept board. STARTER HOME expanded cutaway: private bedroom, bathroom, open kitchen/living, wardrobe, study computer, storage and unobstructed circulation. LUXURY UPGRADE: upscale apartment same game scale showing achieved success. INTERACTIVE OBJECTS organized isolated pixel objects: bed, wardrobe, desk, chair, computer, stove, refrigerator, sink, shower, toilet, storage, sofa, dining chair and bookcase. MODULAR MATERIALS: sample floor tiles, wall segments, doorways, windows, counters and furniture variants with visible square grid, warm wood, tile and cream palette. These are modular design studies rather than seamless technical exports. Minimal headings.
+
+06-city-assets-style
+Create polished pixel-art visual style and urban asset concept board. Organized areas: palette swatches in cream, warm wood, muted teal, ochre, slate and green; tile-scale diagram proposing 32x32 tiles and 32x48 characters clearly marked PROPOSED; original modular road, sidewalk, crossing, fence, garden, wall and roof design samples; isolated vehicles front/back/side concepts for compact car, taxi, bus and bicycle; trees, streetlamps, bench, planters, mailbox, bins and traffic signals. Small consistent-scale environment vignette shows a pedestrian by a building entrance. Day and night lighting comparison. Clean labels, cohesive style, readable sprites, no fake production claims.
+
+07-interface
+Create a legible desktop game UI concept board for WALLSTREET LIFE in a restrained pixel-art frame style, cream panels, teal highlights, ochre accents and dark readable typography. Six large panels. 1 gameplay HUD over neighborhood with cash, debt, energy, stress, knowledge, network, reputation, GPA, career, clock and calendar. 2 inventory and wardrobe alongside character customization and university selection. 3 education screen with timetable, semester results and four-year progress. 4 career progression, recruitment event and interview dialogue. 5 trading terminal showing price chart, order book, positions and P&L using fictional sample data. 6 chess board and poker table UI with visible opponents, virtual chips and bet controls; compact pause menu with Settings Save Load. Visual mockups only, do not claim functioning interactions. Prioritize legibility and breathing room.
+
+08-connected-world
+Create one cohesive top-down pixel-art city world-map concept for WALLSTREET LIFE. A continuous connected walkable city, not floating islands or disconnected panels. Clear street grid and pedestrian network connects residential neighborhood with modest starter apartment, elite NORTHBRIDGE COLLEGE northwest, affordable CITY UNIVERSITY southeast with distinct grounds well separated, central WALL STREET financial district with stock exchange, banks, trading firms, hedge fund, asset manager, technology company and research lab, recreation district with center, cafes, parks and social plazas. Luxury residences near financial district show progression. Buildings on plots with readable doors, streets never cross buildings, safe crossings and clear district links. Campus paths and courtyards. Modest river edge and park. Use a few readable district labels, no clutter. Overview map concept, architectural style cohesive with warm teal-and-cream cozy pixel art.

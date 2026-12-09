@@ -1,0 +1,200 @@
+Wallstreet Life - Living City v6
+Godot 4.7.2, 2026-11-02. Six source regression suites passed.
+Rendered world, overhead traffic, evening lighting, wardrobe, goal UI and furnishings visually inspected.
+
+final-verify_living.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS new game stores chosen identity and outfit
+PASS playable sprite uses selected outfit material
+PASS wardrobe apply changes the playable identity
+PASS wardrobe preserves career state
+PASS wardrobe cancel leaves identity unchanged
+PASS invalid and empty identity values are normalized
+PASS unfinished goal cannot pay
+PASS a real cafe order completes a daily goal
+PASS finished goal pays its stated reward
+PASS goal cannot pay twice
+PASS a correct lesson completes a goal
+PASS a real conversation completes a goal
+PASS daily goal screen opens
+PASS goal button claims the correct individual objective
+PASS second goal button claims its own reward
+PASS new identity and goals save
+PASS identity and claimed goals survive reload
+PASS goals reset when a new day starts
+PASS shift crossing midnight counts on completion day
+PASS terrain texture is actually populated
+PASS community board opens daily goals
+PASS nearby building offers direct entry
+PASS direct entry travels to the real interior
+PASS outdoor lighting changes at night
+PASS interiors remain lit after dark
+PASS v5 fallback import preserves old progress and gender
+PASS import leaves the v5 save intact
+PASS imported profile saves separately as v6
+LIVING CITY RESULT: 0 failures
+
+final-verify_appearance.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS new game offers a female player
+PASS female selection button works
+PASS chosen player is visibly selected
+PASS chosen female starts the actual game
+PASS female profile saves
+PASS save restores appearance and progress
+PASS male and female use distinct sprite frames
+PASS male directional animation frame (0.0, -1.0)
+PASS male directional animation frame (0.0, 1.0)
+PASS male directional animation frame (-1.0, 0.0)
+PASS male directional animation frame (1.0, 0.0)
+PASS male picture uses new sprite artwork
+PASS female directional animation frame (0.0, -1.0)
+PASS female directional animation frame (0.0, 1.0)
+PASS female directional animation frame (-1.0, 0.0)
+PASS female directional animation frame (1.0, 0.0)
+PASS female picture uses new sprite artwork
+PASS all 35 NPC definitions have a new character appearance
+PASS NPC conversation picture matches world appearance
+PASS male choice works with Northbridge route
+PASS male profile saves
+PASS male appearance survives reload
+PASS city references realistic building kit
+PASS northbridge references realistic building kit
+PASS city_campus references realistic building kit
+PASS bank_office uses cleaned new environment artwork
+PASS tech_office uses cleaned new environment artwork
+PASS lecture_hall uses cleaned new environment artwork
+PASS library uses cleaned new environment artwork
+PASS recreation uses cleaned new environment artwork
+PASS games_lounge uses cleaned new environment artwork
+PASS character atlas has real transparent background
+APPEARANCE RESULT: 0 failures
+
+final-verify_movement.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS CharacterBody walks from entrance into desk space
+PASS chair seating and study action
+PASS walk to bathroom outside doorway
+PASS walk through opened bathroom door to sink
+PASS bathroom sink action
+PASS walk to shower
+PASS walk back out of bathroom
+PASS close bathroom door from outside
+PASS settings marker toggle callback
+PASS visible settings controls wired
+PASS settings reload from file
+PASS movement input drives player
+MOVEMENT RESULT: 0 failures
+
+final-verify_gameplay.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS recruiter is a live character
+PASS NPC walks on a computed floor route
+PASS nearby moving NPC is interactable
+PASS NPC conversation opens
+PASS student work before graduation pays wages
+PASS chosen coffee purchase and receipt
+PASS unaffordable order does not charge
+PASS first gym membership is seven days
+PASS active membership is not billed twice
+PASS active membership allows workout
+PASS expired membership blocks workout until renewal
+PASS research exercise rewards correct answer
+PASS one lesson cannot pay twice
+PASS five-round NPC trader challenge and first-win reward
+PASS market reward cannot be claimed twice today
+PASS timed arithmetic accepts correct answer
+PASS arithmetic ends at time limit and saves best score
+PASS poker ante spends practice chips only
+PASS held poker cards remain and hand settles
+PASS poker settlement cannot pay twice
+PASS ace-low straight flush is recognized
+PASS full-house ranks compare correctly
+PASS chess initial position has 20 legal moves
+PASS chess legal move count at depth two is 400
+PASS chess recognizes Fool's Mate
+PASS legal castling available with clear safe path
+PASS castling moves both king and rook
+PASS en passant removes captured pawn
+PASS promotion creates a queen
+PASS pinned rook cannot expose its king
+PASS castling through an attacked square is illegal
+PASS board clicks trigger legal move and NPC reply
+PASS save interactive progress
+PASS orders, membership and best scores survive load
+GAMEPLAY RESULT: 0 failures
+
+final-verify_town.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS city uses actual terrain cells
+PASS city all ground tiles exist
+PASS city independent building objects
+PASS city no building stands in a road
+PASS city every building has an accessible route
+PASS northbridge uses actual terrain cells
+PASS northbridge all ground tiles exist
+PASS northbridge independent building objects
+PASS northbridge no building stands in a road
+PASS northbridge every building has an accessible route
+PASS city_campus uses actual terrain cells
+PASS city_campus all ground tiles exist
+PASS city_campus independent building objects
+PASS city_campus no building stands in a road
+PASS city_campus every building has an accessible route
+PASS ten independent traffic vehicles
+PASS traffic advances while town runs
+PASS pause stops traffic
+PASS building action requests a real path
+PASS character follows path to usable entrance
+PASS building inspection opens
+PASS decoration palette opens
+PASS park bench has a usable interaction
+PASS town contains valid decoration plots
+PASS roads reject decoration
+PASS river rejects decoration
+PASS building footprints reject decoration
+PASS entrances reject decoration
+PASS invalid placement does not charge
+PASS valid decoration can be placed
+PASS placement charges exact price
+PASS occupied tile rejects another object
+PASS placed tree has physical collision
+PASS town saves
+PASS town save reloads
+PASS decoration survives save and load
+PASS decoration collision rebuilds from save
+PASS placement respects available cash
+PASS placement never makes cash negative
+TOWN RESULT: 0 failures
+
+final-verify.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHECKED city | reachable floor cells 17370
+CHECKED apartment | reachable floor cells 4388
+CHECKED firm_office | reachable floor cells 2126
+CHECKED exchange | reachable floor cells 3328
+CHECKED bank_office | reachable floor cells 2184
+CHECKED tech_office | reachable floor cells 2496
+CHECKED recreation | reachable floor cells 3099
+CHECKED games_lounge | reachable floor cells 3459
+CHECKED market_room | reachable floor cells 3037
+CHECKED northbridge | reachable floor cells 14338
+CHECKED city_campus | reachable floor cells 14338
+CHECKED lecture_hall | reachable floor cells 2426
+CHECKED classroom | reachable floor cells 1457
+CHECKED computer_lab | reachable floor cells 1650
+CHECKED library | reachable floor cells 2042
+CHECKED moonbean | reachable floor cells 3482
+CHECKED recruitment_office | reachable floor cells 3525
+CHECKED research_lab | reachable floor cells 3393
+CHECKED cafeteria | reachable floor cells 3444
+CHECKED residence | reachable floor cells 3422
+CHECKED finance_club | reachable floor cells 3395
+RESULT: 0 failures
+

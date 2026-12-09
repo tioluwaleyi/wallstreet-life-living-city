@@ -1,0 +1,422 @@
+[
+  {
+    "id": "mina",
+    "name": "Mina \u00b7 Barista",
+    "role": "barista",
+    "location": "moonbean",
+    "at": [
+      -80,
+      -50
+    ],
+    "gender": "female",
+    "outfit": "navy"
+  },
+  {
+    "id": "grace",
+    "name": "Grace \u00b7 Recruiter",
+    "role": "recruiter",
+    "location": "recruitment_office",
+    "at": [
+      190,
+      -30
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "okafor",
+    "name": "Dr. Okafor \u00b7 Scientist",
+    "role": "scientist",
+    "location": "research_lab",
+    "at": [
+      -180,
+      25
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "alex",
+    "name": "Alex \u00b7 Market Dealer",
+    "role": "trader",
+    "location": "exchange",
+    "at": [
+      260,
+      15
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "jules",
+    "name": "Jules \u00b7 Club Host",
+    "role": "club",
+    "location": "finance_club",
+    "at": [
+      75,
+      90
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "sam",
+    "name": "Sam \u00b7 Classmate",
+    "role": "student",
+    "location": "cafeteria",
+    "at": [
+      45,
+      60
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "roommate",
+    "name": "Jordan \u00b7 Roommate",
+    "role": "student",
+    "location": "residence",
+    "at": [
+      20,
+      10
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "lecture_hall_mentor",
+    "name": "Professor Reed",
+    "role": "professor",
+    "location": "lecture_hall",
+    "at": [
+      310.5,
+      128.55
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "classroom_mentor",
+    "name": "Tutor Ada",
+    "role": "professor",
+    "location": "classroom",
+    "at": [
+      171.4,
+      50.3
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "computer_lab_mentor",
+    "name": "Lab tutor Lin",
+    "role": "scientist",
+    "location": "computer_lab",
+    "at": [
+      193.0,
+      60.0
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "library_mentor",
+    "name": "Librarian Ellis",
+    "role": "librarian",
+    "location": "library",
+    "at": [
+      -26.6,
+      140.5
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "bank_office_mentor",
+    "name": "Mentor Morgan",
+    "role": "banker",
+    "location": "bank_office",
+    "at": [
+      -183.4,
+      5.800000000000001
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "firm_office_mentor",
+    "name": "Trader Casey",
+    "role": "trader",
+    "location": "firm_office",
+    "at": [
+      53.0,
+      27.4
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "tech_office_mentor",
+    "name": "Engineer Taylor",
+    "role": "engineer",
+    "location": "tech_office",
+    "at": [
+      -34.599999999999994,
+      196.0
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "recreation_mentor",
+    "name": "Pat \u00b7 Recreation Host",
+    "role": "host",
+    "location": "recreation",
+    "at": [
+      -211.0,
+      -43.400000000000006
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "market_room_mentor",
+    "name": "Riley \u00b7 NPC Trader",
+    "role": "trader",
+    "location": "market_room",
+    "at": [
+      288.2,
+      120.4
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "city_campus0",
+    "name": "Avery \u00b7 Student",
+    "role": "student",
+    "location": "city_campus",
+    "at": [
+      -50.0,
+      232.0
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "city_campus1",
+    "name": "Robin \u00b7 Student",
+    "role": "student",
+    "location": "city_campus",
+    "at": [
+      0.0,
+      232.0
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "city_campus2",
+    "name": "Noah \u00b7 Student",
+    "role": "student",
+    "location": "city_campus",
+    "at": [
+      50.0,
+      232.0
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "northbridge0",
+    "name": "Avery \u00b7 Student",
+    "role": "student",
+    "location": "northbridge",
+    "at": [
+      -50.0,
+      232.0
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "northbridge1",
+    "name": "Robin \u00b7 Student",
+    "role": "student",
+    "location": "northbridge",
+    "at": [
+      0.0,
+      232.0
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "northbridge2",
+    "name": "Noah \u00b7 Student",
+    "role": "student",
+    "location": "northbridge",
+    "at": [
+      50.0,
+      232.0
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "city0",
+    "name": "Resident 1",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      -1156.0,
+      -102.60000000000002
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "city1",
+    "name": "Commuter 2",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      -1172.0,
+      -742.6
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "city2",
+    "name": "Student 3",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      1276.0,
+      537.4000000000001
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "city3",
+    "name": "Resident 4",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      -500.0,
+      -102.60000000000002
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "city4",
+    "name": "Commuter 5",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      732.0,
+      -102.60000000000002
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "city5",
+    "name": "Student 6",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      380.0,
+      -102.60000000000002
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "city6",
+    "name": "Resident 7",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      732.0,
+      537.4000000000001
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "city7",
+    "name": "Commuter 8",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      -452.0,
+      -742.6
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "city8",
+    "name": "Student 9",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      -1220.0,
+      1017.4000000000001
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  },
+  {
+    "id": "city9",
+    "name": "Resident 10",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      -484.0,
+      1017.4000000000001
+    ],
+    "gender": "female",
+    "outfit": "charcoal"
+  },
+  {
+    "id": "city10",
+    "name": "Commuter 11",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      380.0,
+      1017.4000000000001
+    ],
+    "gender": "male",
+    "outfit": "navy"
+  },
+  {
+    "id": "city11",
+    "name": "Student 12",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      1244.0,
+      1017.4000000000001
+    ],
+    "gender": "female",
+    "outfit": "teal"
+  },
+  {
+    "id": "city12",
+    "name": "Resident 13",
+    "role": "resident",
+    "location": "city",
+    "at": [
+      -1156.0,
+      537.4000000000001
+    ],
+    "gender": "male",
+    "outfit": "burgundy"
+  }
+]

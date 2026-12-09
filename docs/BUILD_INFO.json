@@ -1,0 +1,25 @@
+{
+  "name": "Wallstreet Life - Living City v6",
+  "date": "2026-11-02",
+  "engine_tested": "4.7.2",
+  "environments": 21,
+  "outdoor_buildings": 30,
+  "npc_definitions": 35,
+  "base_appearances": [
+    "male",
+    "female"
+  ],
+  "jacket_palettes": [
+    "original",
+    "navy",
+    "teal",
+    "burgundy",
+    "charcoal"
+  ],
+  "daily_goal_types": 5,
+  "goals_per_day": 3,
+  "save_version": 9,
+  "imports_previous_version": 8,
+  "presentation": "2D",
+  "multiplayer": "offline NPCs only"
+}

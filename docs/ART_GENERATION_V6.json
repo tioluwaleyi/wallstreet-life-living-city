@@ -1,0 +1,29 @@
+{
+  "mode": "Built-in image-generation tool",
+  "date": "2026-11-02",
+  "assets": [
+    {
+      "project": "art/objects-v6.webp",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-b9b7ebe3-e54b-4fc8-a8c8-f21d0ccf43ad.png"
+    },
+    {
+      "project": "Superseded side-view draft",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-fa56a469-ea0c-416a-a4e7-18756f851f55.png"
+    },
+    {
+      "project": "art/cars-v6.webp",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-79cfb484-a96b-4202-9284-a89a24b04ee0.png"
+    },
+    {
+      "project": "art/terrain-v6.webp",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-69d1f2a7-7ff5-4cc0-90ce-41140dfb10ae.png"
+    }
+  ],
+  "prompts": {
+    "v6_objects_prompt": "Precise style-transfer edit of this production 2D game furniture atlas. Convert the furnishing, wood, fabric, glass and stone surfaces to realistic architectural/PBR rendering. Preserve EXACT 1536x1024 canvas, all panel boundaries and ALL object outlines, locations, sizes, camera, floor plan, entrances, isolated sprite rectangles and lower-right material tiles. Engine collision and atlas metadata depend on these exact coordinates. Keep cream background around isolated objects exactly the same. No people or portraits of people anywhere. Improve realism only inside existing silhouettes, not changing geometry: believable wood grain, upholstered furniture, real household appliances, glass shower and ceramic bathroom fixtures. Do not introduce objects, do not shift anything, no labels changed. Entire original atlas composition returned.",
+    "v6_cars_prompt": "Use case: photorealistic-natural. Game vehicle sprite atlas, truly transparent background alpha zero, no halos or scenery. Exactly THREE columns by TWO rows, six entirely separate full vehicle sprites, generous margins inside each equal cell. Orthographic elevated side/front RPG camera, neutral daylight, realistically rendered car materials and believable real proportions, not cartoon or pixel art. Each vehicle nose points RIGHT, horizontal wheelbase, roofs visible from elevated camera. No text, brands, license plate writing, people, ground, cast shadows or background. Row1: navy four-door sedan; cream compact hatchback; burgundy station wagon. Row2: silver city taxi sedan with plain unmarked roof sign; muted green compact delivery van; charcoal executive sedan. Each vehicle isolated wholly within its own cell, same scale and light. This will replace rectangle traffic drawings in a realistic 2D city.",
+    "v6_cars_top_prompt": "Change the camera of these same six vehicle designs to STRICT STRAIGHT-DOWN ORTHOGRAPHIC BIRD'S-EYE TOP VIEW for a 2D driving game. Preserve six vehicle types and body colors, 3 columns by 2 rows, all noses pointing RIGHT. The camera is exactly 90 degrees above roofs, no perspective and NO side elevations: only roof, bonnet, boot, windshield glass, rear window and tiny wheel edges visible. Entire vehicles contained in their cells, generous margins. Realistic roof and glass materials, no text, logos, people, labels, ground or cast shadows. True transparent alpha-zero background between all vehicles, no gray halo or gradient. This is essential because each sprite will rotate through all driving headings in the engine; side-view cars cannot be used. Six isolated overhead cars, not a street scene.",
+    "v6_terrain_prompt": "Use case: photorealistic-natural. Production tile material texture strip for a realistic top-down 2D city game. ONE horizontal strip of exactly FIVE equal square tiles side by side, edge to edge, no gaps, no border, no labels, no text, no objects, no people. Flat orthographic straight-down material textures, uniform neutral daylight with NO directional shadows and no perspective. Tile 1 naturally mottled short urban lawn grass, muted sage green. Tile 2 pale warm-gray urban stone sidewalk paving with fine rectangular joints. Tile 3 dark blue-gray fine-grain asphalt roadway, NO painted markings. Tile 4 earthy brown garden soil fine texture. Tile 5 calm blue-green water with subtle fine ripples. Each tile is a continuous repeatable seamless material, small realistic texture details and restrained contrast. No landscape scene. Exactly 5 equal cells across a single row."
+  },
+  "integration": "Furnishing atlas layout coordinates are preserved. Overhead car source rectangles are derived from whole alpha components; engine rotation follows driving direction. Five surface materials are sampled into actual terrain tiles. Jacket palettes use a canvas shader on the existing sprites and portraits, preserving warm skin tones and neutral garments. Base v5 character/building generation records remain in ART_GENERATION_V5.json."
+}

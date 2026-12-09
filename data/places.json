@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "apartment",
+    "name": "Starter Apartments",
+    "location": "city",
+    "door": [
+      -1216.0,
+      502.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Your private starter apartment. Sleep, cook and study.",
+    "destination": "apartment"
+  },
+  {
+    "id": "exchange",
+    "name": "Stock Exchange",
+    "location": "city",
+    "door": [
+      672.0,
+      -777.6
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Fictional trading terminal and local dealer challenges.",
+    "destination": "exchange"
+  },
+  {
+    "id": "bank",
+    "name": "Investment Bank",
+    "location": "city",
+    "door": [
+      336.0,
+      -777.6
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Mentorship, financial modeling and internship opportunities.",
+    "destination": "bank_office"
+  },
+  {
+    "id": "firm",
+    "name": "Trading Firm",
+    "location": "city",
+    "door": [
+      1216.0,
+      -777.6
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Trading shifts and conversations with a trader.",
+    "destination": "firm_office"
+  },
+  {
+    "id": "tech",
+    "name": "Atlas Technology",
+    "location": "city",
+    "door": [
+      1216.0,
+      -137.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Coding questions, research and paid software shifts.",
+    "destination": "tech_office"
+  },
+  {
+    "id": "recreation",
+    "name": "Recreation Center",
+    "location": "city",
+    "door": [
+      352.0,
+      502.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Gym membership, cafe, study lounge and games rooms.",
+    "destination": "recreation"
+  },
+  {
+    "id": "library",
+    "name": "Public Library",
+    "location": "city",
+    "door": [
+      -1216.0,
+      -137.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Study with a librarian and complete interactive lessons.",
+    "destination": "library"
+  },
+  {
+    "id": "northbridge_gate",
+    "name": "Northbridge College",
+    "location": "city",
+    "door": [
+      -1232.0,
+      -777.6
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Historic college grounds with lectures, library and residences.",
+    "destination": "northbridge"
+  },
+  {
+    "id": "city_gate",
+    "name": "City University",
+    "location": "city",
+    "door": [
+      1216.0,
+      502.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Practical university campus with classrooms, labs and residence.",
+    "destination": "city_campus"
+  },
+  {
+    "id": "cafe",
+    "name": "Moonbean Cafe",
+    "location": "city",
+    "door": [
+      -560.0,
+      -137.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Choose a drink, order food and talk to the barista.",
+    "destination": "moonbean"
+  },
+  {
+    "id": "recruitment",
+    "name": "Recruitment Office",
+    "location": "city",
+    "door": [
+      672.0,
+      -137.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Meet Grace, practice interviews and apply for work.",
+    "destination": "recruitment_office"
+  },
+  {
+    "id": "research",
+    "name": "Research Laboratory",
+    "location": "city",
+    "door": [
+      320.0,
+      -137.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Meet Dr. Okafor and work through research exercises.",
+    "destination": "research_lab"
+  },
+  {
+    "id": "apt_exit",
+    "name": "Leave Apartment",
+    "location": "apartment",
+    "door": [
+      -1.95,
+      263.9
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "bed",
+    "name": "Sleep",
+    "location": "apartment",
+    "door": [
+      -141.7,
+      -150.8
+    ],
+    "action": "sleep",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "kitchen",
+    "name": "Cook a meal",
+    "location": "apartment",
+    "door": [
+      173.55,
+      76.7
+    ],
+    "action": "cook",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "study_home",
+    "name": "Sit at desk & study",
+    "location": "apartment",
+    "door": [
+      173.55,
+      200.2
+    ],
+    "action": "home_study",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "wardrobe",
+    "name": "Wardrobe",
+    "location": "apartment",
+    "door": [
+      -73.45,
+      -189.8
+    ],
+    "action": "wardrobe",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "shower",
+    "name": "Take a shower",
+    "location": "apartment",
+    "door": [
+      139.1,
+      -202.8
+    ],
+    "action": "shower",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "sink",
+    "name": "Wash up",
+    "location": "apartment",
+    "door": [
+      189.8,
+      -118.3
+    ],
+    "action": "wash",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "bathroom_door",
+    "name": "Open / close bathroom door",
+    "location": "apartment",
+    "door": [
+      82.55,
+      -78.0
+    ],
+    "action": "door",
+    "hours": [
+      0,
+      24
+    ],
+    "door_id": "bathroom"
+  },
+  {
+    "id": "bedroom_door",
+    "name": "Open / close bedroom door",
+    "location": "apartment",
+    "door": [
+      -63.7,
+      -54.6
+    ],
+    "action": "door",
+    "hours": [
+      0,
+      24
+    ],
+    "door_id": "bedroom"
+  },
+  {
+    "id": "firm_office_exit",
+    "name": "Exit to Wall Street",
+    "location": "firm_office",
+    "door": [
+      176.4,
+      252.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "firm_office_desk",
+    "name": "Work trading shift",
+    "location": "firm_office",
+    "door": [
+      18.0,
+      2.4
+    ],
+    "action": "work_activity",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "firm_office_research",
+    "name": "Research markets",
+    "location": "firm_office",
+    "door": [
+      -117.6,
+      86.4
+    ],
+    "action": "research_activity",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "bank_exit",
+    "name": "Exit investment bank",
+    "location": "bank_office",
+    "door": [
+      18.0,
+      252.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "bank_work",
+    "name": "Reception \u00b7 internship / shift",
+    "location": "bank_office",
+    "door": [
+      -218.4,
+      -19.2
+    ],
+    "action": "internship",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "bank_career",
+    "name": "Career review",
+    "location": "bank_office",
+    "door": [
+      18.0,
+      98.4
+    ],
+    "action": "recruit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "tech_exit",
+    "name": "Exit technology company",
+    "location": "tech_office",
+    "door": [
+      84.0,
+      257.4
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "tech_work",
+    "name": "Software workstation",
+    "location": "tech_office",
+    "door": [
+      -69.6,
+      171.0
+    ],
+    "action": "work_activity",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "tech_research",
+    "name": "Computer lab \u00b7 research",
+    "location": "tech_office",
+    "door": [
+      168.0,
+      18.6
+    ],
+    "action": "research_activity",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "rec_exit",
+    "name": "Exit recreation center",
+    "location": "recreation",
+    "door": [
+      -12.0,
+      267.6
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "rec_games",
+    "name": "Chess & Poker Lounge",
+    "location": "recreation",
+    "door": [
+      -186.0,
+      162.0
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "destination": "games_lounge"
+  },
+  {
+    "id": "rec_market",
+    "name": "Market Simulation Room",
+    "location": "recreation",
+    "door": [
+      144.0,
+      181.2
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "destination": "market_room"
+  },
+  {
+    "id": "rec_fitness",
+    "name": "Fitness session",
+    "location": "recreation",
+    "door": [
+      -246.0,
+      -68.4
+    ],
+    "action": "gym",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "rec_cafe",
+    "name": "Cafe \u00b7 energy and networking",
+    "location": "recreation",
+    "door": [
+      198.0,
+      -6.0
+    ],
+    "action": "social",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "games_exit",
+    "name": "Return to recreation lobby",
+    "location": "games_lounge",
+    "door": [
+      -28.8,
+      241.8
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "poker_table",
+    "name": "Play poker",
+    "location": "games_lounge",
+    "door": [
+      69.6,
+      119.4
+    ],
+    "action": "draw_poker",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "chess_table",
+    "name": "Play chess",
+    "location": "games_lounge",
+    "door": [
+      -220.8,
+      149.4
+    ],
+    "action": "chess_board",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "market_exit",
+    "name": "Return to recreation lobby",
+    "location": "market_room",
+    "door": [
+      391.2,
+      239.4
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "market_table",
+    "name": "Market strategy terminal",
+    "location": "market_room",
+    "door": [
+      253.2,
+      95.4
+    ],
+    "action": "market_challenge",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "northbridge_exit",
+    "name": "Campus gate \u00b7 return to city",
+    "location": "northbridge",
+    "door": [
+      0.0,
+      512.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "northbridge_lecture",
+    "name": "Lecture Hall",
+    "location": "northbridge",
+    "door": [
+      -464.0,
+      -233.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Lecture Hall at Northbridge College.",
+    "destination": "lecture_hall"
+  },
+  {
+    "id": "northbridge_library",
+    "name": "Campus Library",
+    "location": "northbridge",
+    "door": [
+      384.0,
+      -233.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Campus Library at Northbridge College.",
+    "destination": "library"
+  },
+  {
+    "id": "northbridge_lab",
+    "name": "Computer Laboratory",
+    "location": "northbridge",
+    "door": [
+      -464.0,
+      342.4
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Computer Laboratory at Northbridge College.",
+    "destination": "computer_lab"
+  },
+  {
+    "id": "northbridge_classroom",
+    "name": "Classrooms",
+    "location": "northbridge",
+    "door": [
+      384.0,
+      342.4
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Classrooms at Northbridge College.",
+    "destination": "classroom"
+  },
+  {
+    "id": "northbridge_admin",
+    "name": "Campus Administration",
+    "location": "northbridge",
+    "door": [
+      0.0,
+      -160.0
+    ],
+    "action": "campus_info",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "northbridge_cafe",
+    "name": "Cafeteria",
+    "location": "northbridge",
+    "door": [
+      -464.0,
+      -73.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Cafeteria at Northbridge College.",
+    "destination": "cafeteria"
+  },
+  {
+    "id": "northbridge_network",
+    "name": "Student Courtyard",
+    "location": "northbridge",
+    "door": [
+      0.0,
+      192.0
+    ],
+    "action": "campus_network",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "northbridge_dorm",
+    "name": "Student Residence",
+    "location": "northbridge",
+    "door": [
+      384.0,
+      -73.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Student Residence at Northbridge College.",
+    "destination": "residence"
+  },
+  {
+    "id": "city_campus_exit",
+    "name": "Campus gate \u00b7 return to city",
+    "location": "city_campus",
+    "door": [
+      0.0,
+      512.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "city_campus_lecture",
+    "name": "Lecture Hall",
+    "location": "city_campus",
+    "door": [
+      -464.0,
+      -233.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Lecture Hall at City University.",
+    "destination": "lecture_hall"
+  },
+  {
+    "id": "city_campus_library",
+    "name": "Campus Library",
+    "location": "city_campus",
+    "door": [
+      384.0,
+      -233.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Campus Library at City University.",
+    "destination": "library"
+  },
+  {
+    "id": "city_campus_lab",
+    "name": "Computer Laboratory",
+    "location": "city_campus",
+    "door": [
+      -464.0,
+      342.4
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Computer Laboratory at City University.",
+    "destination": "computer_lab"
+  },
+  {
+    "id": "city_campus_classroom",
+    "name": "Classrooms",
+    "location": "city_campus",
+    "door": [
+      384.0,
+      342.4
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Classrooms at City University.",
+    "destination": "classroom"
+  },
+  {
+    "id": "city_campus_admin",
+    "name": "Campus Administration",
+    "location": "city_campus",
+    "door": [
+      0.0,
+      -160.0
+    ],
+    "action": "campus_info",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "city_campus_cafe",
+    "name": "Cafeteria",
+    "location": "city_campus",
+    "door": [
+      -464.0,
+      -73.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Cafeteria at City University.",
+    "destination": "cafeteria"
+  },
+  {
+    "id": "city_campus_network",
+    "name": "Student Courtyard",
+    "location": "city_campus",
+    "door": [
+      0.0,
+      192.0
+    ],
+    "action": "campus_network",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "city_campus_dorm",
+    "name": "Student Residence",
+    "location": "city_campus",
+    "door": [
+      384.0,
+      -73.60000000000002
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Student Residence at City University.",
+    "destination": "residence"
+  },
+  {
+    "id": "lecture_exit",
+    "name": "Return to campus",
+    "location": "lecture_hall",
+    "door": [
+      275.5,
+      303.05
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "lecture_class",
+    "name": "Attend scheduled lecture",
+    "location": "lecture_hall",
+    "door": [
+      275.5,
+      103.55
+    ],
+    "action": "lesson",
+    "hours": [
+      8,
+      19
+    ]
+  },
+  {
+    "id": "classroom_exit",
+    "name": "Return to campus",
+    "location": "classroom",
+    "door": [
+      145.2,
+      317.9
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "classroom_class",
+    "name": "Join seminar",
+    "location": "classroom",
+    "door": [
+      136.4,
+      25.3
+    ],
+    "action": "lesson",
+    "hours": [
+      8,
+      19
+    ]
+  },
+  {
+    "id": "lab_exit",
+    "name": "Return to campus",
+    "location": "computer_lab",
+    "door": [
+      172.0,
+      291.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "lab_research",
+    "name": "Use research workstation",
+    "location": "computer_lab",
+    "door": [
+      158.0,
+      35.0
+    ],
+    "action": "research_activity",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "library_exit",
+    "name": "Leave library",
+    "location": "library",
+    "door": [
+      270.6,
+      163.9
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "library_study",
+    "name": "Read and study",
+    "location": "library",
+    "door": [
+      -61.6,
+      115.5
+    ],
+    "action": "library_activity",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "moonbean_exit",
+    "name": "Leave Moonbean Cafe",
+    "location": "moonbean",
+    "door": [
+      0,
+      217.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "recruitment_office_exit",
+    "name": "Leave Recruitment Office",
+    "location": "recruitment_office",
+    "door": [
+      0,
+      217.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "research_lab_exit",
+    "name": "Leave Aurora Research Laboratory",
+    "location": "research_lab",
+    "door": [
+      0,
+      217.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "cafeteria_exit",
+    "name": "Leave Campus Cafeteria",
+    "location": "cafeteria",
+    "door": [
+      0,
+      217.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "residence_exit",
+    "name": "Leave Student Residence",
+    "location": "residence",
+    "door": [
+      0,
+      217.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "finance_club_exit",
+    "name": "Leave Wall Street Mind Sports Club",
+    "location": "finance_club",
+    "door": [
+      0,
+      217.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "exchange_exit",
+    "name": "Leave Wall Street Stock Exchange",
+    "location": "exchange",
+    "door": [
+      0,
+      217.0
+    ],
+    "action": "exit",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "finance_club_city",
+    "name": "Mind Sports Club",
+    "location": "city",
+    "door": [
+      672.0,
+      502.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "Playable chess, draw poker and timed mental arithmetic.",
+    "destination": "finance_club"
+  },
+  {
+    "id": "club_chess",
+    "name": "Chess board",
+    "location": "finance_club",
+    "door": [
+      -240,
+      25
+    ],
+    "action": "chess_board",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "club_poker",
+    "name": "Poker table",
+    "location": "finance_club",
+    "door": [
+      220,
+      25
+    ],
+    "action": "draw_poker",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "club_math",
+    "name": "Zetamac-style arithmetic",
+    "location": "finance_club",
+    "door": [
+      -20,
+      -45
+    ],
+    "action": "arithmetic",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "exchange_terminal",
+    "name": "Trading terminal",
+    "location": "exchange",
+    "door": [
+      0,
+      15
+    ],
+    "action": "trade",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "exchange_challenge",
+    "name": "Dealer challenge",
+    "location": "exchange",
+    "door": [
+      270,
+      5
+    ],
+    "action": "market_challenge",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "cafe_order",
+    "name": "Order coffee and food",
+    "location": "moonbean",
+    "door": [
+      -70,
+      -40
+    ],
+    "action": "cafe_menu",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "cafeteria_order",
+    "name": "Choose a campus meal",
+    "location": "cafeteria",
+    "door": [
+      -180,
+      -40
+    ],
+    "action": "cafe_menu",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "residence_sleep",
+    "name": "Rest in your room",
+    "location": "residence",
+    "door": [
+      -230,
+      -90
+    ],
+    "action": "dorm_rest",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "residence_desk",
+    "name": "Use study desk",
+    "location": "residence",
+    "door": [
+      230,
+      -35
+    ],
+    "action": "lesson",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "lab_terminal",
+    "name": "Research workstation",
+    "location": "research_lab",
+    "door": [
+      -40,
+      -40
+    ],
+    "action": "research_activity",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "recruiter_desk",
+    "name": "Talk to recruiter Grace",
+    "location": "recruitment_office",
+    "door": [
+      205,
+      -40
+    ],
+    "action": "recruiter",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "bank_training",
+    "name": "Financial modeling practice",
+    "location": "bank_office",
+    "door": [
+      0,
+      60
+    ],
+    "action": "lesson",
+    "hours": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "college_library_city",
+    "name": "College Library",
+    "location": "city",
+    "door": [
+      -512.0,
+      -777.6
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "A quiet library and interactive study sessions.",
+    "destination": "library"
+  },
+  {
+    "id": "town_home_4",
+    "name": "Maple Residence 5",
+    "location": "city",
+    "door": [
+      -1280.0,
+      982.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "A residential building with a shared student living room.",
+    "destination": "residence"
+  },
+  {
+    "id": "town_home_5",
+    "name": "Maple Residence 6",
+    "location": "city",
+    "door": [
+      -544.0,
+      982.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "A residential building with a shared student living room.",
+    "destination": "residence"
+  },
+  {
+    "id": "town_home_6",
+    "name": "Maple Residence 7",
+    "location": "city",
+    "door": [
+      320.0,
+      982.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "A residential building with a shared student living room.",
+    "destination": "residence"
+  },
+  {
+    "id": "town_home_7",
+    "name": "Maple Residence 8",
+    "location": "city",
+    "door": [
+      1184.0,
+      982.4000000000001
+    ],
+    "action": "enter",
+    "hours": [
+      0,
+      24
+    ],
+    "description": "A residential building with a shared student living room.",
+    "destination": "residence"
+  },
+  {
+    "id": "town_goals",
+    "name": "Community goals board",
+    "location": "city",
+    "door": [
+      -544,
+      382
+    ],
+    "action": "goals",
+    "hours": [
+      0,
+      24
+    ]
+  }
+]

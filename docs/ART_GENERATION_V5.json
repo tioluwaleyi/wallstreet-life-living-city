@@ -1,0 +1,63 @@
+{
+  "mode": "Built-in image-generation tool",
+  "date": "2026-11-02",
+  "assets": [
+    {
+      "name": "people-v5-initial",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-caa39a82-670b-47b5-8d64-db73272b57da.png",
+      "project": "Superseded by background cleanup"
+    },
+    {
+      "name": "people-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-50ee841c-df6b-4051-8e9c-7402f22eb3cd.png",
+      "project": "art/people-v5.webp"
+    },
+    {
+      "name": "real-buildings-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-66870447-fa1e-4ef8-9c91-6a99676d35c0.png",
+      "project": "art/real-buildings-v5.webp"
+    },
+    {
+      "name": "university-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-fb1e9487-9239-489b-9b0c-070476a1bbc2.png",
+      "project": "art/university-v5.webp"
+    },
+    {
+      "name": "corporate-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-ee69149a-db43-40a1-ac18-77627fb1d0c0.png",
+      "project": "art/corporate-v5.webp"
+    },
+    {
+      "name": "recreation-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-5d54eb7a-6396-4075-bcf6-7903b97c4891.png",
+      "project": "art/recreation-v5.webp"
+    },
+    {
+      "name": "objects-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-96f89646-0fe5-4f04-9d93-ee98ad66a1f7.png",
+      "project": "art/objects-v5.webp"
+    },
+    {
+      "name": "props-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-809a8419-f9ce-4f56-8741-ecf5d458dad8.png",
+      "project": "art/props-v5.webp"
+    },
+    {
+      "name": "portraits-v5",
+      "source": "C:\\Users\\olaju\\.codex\\generated_images\\01a193a0-bad5-7040-8282-b0c5e8d051cf\\exec-af723821-3d2a-473c-80a9-ef3b3e327058.png",
+      "project": "art/portraits-v5.webp"
+    }
+  ],
+  "prompts": {
+    "v5_character_prompt": "Use case: stylized-concept. Production animation sprite atlas for Wallstreet Life realistic 2D life simulation. Truly transparent background. Exactly SIX rows and THREE columns of isolated full-body adult character sprites, uniform cells, generous margins, no grid lines, no text. Realistic human proportions, detailed semi-realistic 3D game render, NOT chibi, NOT pixel art, NOT cartoon, no giant heads. Camera orthographic elevated front RPG view. Same lighting and scale all sprites, shoes on consistent cell baseline. Rows 1-3 SAME male young adult with medium brown skin, short textured black hair, navy casual blazer, cream shirt, charcoal trousers, brown shoes. Rows 4-6 SAME female young adult with medium brown skin, shoulder-length dark hair tied back, teal casual blazer, cream shirt, charcoal trousers, brown shoes. Row1 male facing camera/down, row2 male facing right, row3 male facing away/up; row4 female facing camera/down, row5 female facing right, row6 female facing away/up. Each row exactly 3 animation poses: left foot forward walking, neutral standing idle, right foot forward walking. Entire figures inside each equal cell, no overlap or cutoffs. No ground, no props, no baked rectangular backdrop. Attractive expressive believable adults, hands and clothing details readable at small size. This is a single precisely arranged 3-column by 6-row game atlas.",
+    "v5_character_cleanup_prompt": "Precise background-extraction edit. Preserve ALL eighteen human sprites EXACTLY, same identities, outfits, poses, locations and 3-column by 6-row layout. REMOVE ALL background and ALL soft halos/glows/gradients between and around people. Output truly transparent alpha ZERO everywhere outside the actual person silhouettes, no smoky rectangular semi-transparent backdrop, no shadows, no glow. Keep clean anti-aliased silhouette edges, faces, hands, clothing and shoes. Do not change pose, row/column arrangement or canvas dimensions. Production sprite sheet only, isolated people on fully empty transparent background.",
+    "v5_building_prompt": "Use case: photorealistic-natural. Production building sprite atlas for realistic 2D life simulation. ONE square atlas with exactly THREE columns and THREE rows, nine complete separate buildings, each wholly inside its equal cell with generous transparent margins. Truly transparent background, no ground scene or city. Orthographic elevated FRONT view with visible roofs, horizontal facades, NOT isometric diamond. Real architectural visualization, photorealistic believable construction materials, natural restrained daylight, real scale, realistic windows, doors, brickwork, concrete and roof equipment. No cartoon, no pixel art, no fantasy, no ornate fairy-tale buildings, no toy proportions. Each building central functional-looking front door at bottom center, no exterior people or cars, no text or logos. Row1: realistic modest three-storey urban brick apartment building; realistic small neighborhood cafe with glass storefront and muted green awning; actual-looking neoclassical metropolitan stock exchange with stone columns, plain rectangular roof and steps. Row2: contemporary limestone investment bank with glass entrance; real five-storey city trading office building brick and glass; modern technology and research institute with laboratories behind glass. Row3: realistic community recreation center with broad entrance and sports hall; real historic university academic hall, restrained red brick collegiate architecture; realistic modern city university building concrete, brick and glass. All nine match same camera, light, contrast and adult human scale. Each isolated building fits completely inside its cell, including roof, margins on every side, no clipping or neighboring-cell intrusion, no sweeping cast shadow. The engine draws terrain, roads, NPCs, collision and entrances separately.",
+    "v5_university_prompt": "Edit this university environment atlas for a realistic life simulation game. Preserve EXACT canvas size, panel boundaries, camera, floor plans, furniture positions, walls, entrances and room labels: these coordinates are already integrated into game collision. Remove EVERY human figure everywhere, including tiny outdoor people, seated students, teachers, reflections and portraits of people; reconstruct the underlying empty chair/floor/table naturally. No human remains. The engine will place new realistic male/female animated characters separately. Upgrade materials to realistic architectural visualization, real brick stone wood glass, less cartoon/pixel rendering, restrained natural lighting. Preserve all geometry and layouts exactly. Do not add people, do not move furniture. Return same complete atlas composition, opaque.",
+    "v5_corporate_prompt": "Edit this corporate interior atlas for a realistic life simulation game. Preserve EXACT canvas size, four panel boundaries, camera, all floor plans, furniture positions, walls, doors and labels: these coordinates already match game collision. Remove EVERY human figure everywhere: all seated workers, people behind counters, people in corridors, meeting rooms, lounges, reflected people and pictures of people. Reconstruct empty chairs, counters, floors and desks naturally. No human figures remain. Engine places new realistic animated male/female people separately. Upgrade materials to realistic architectural interior visualization with believable wood stone metal glass and real office furniture, restrained natural lighting, not pixel art or cartoon. Preserve exact geometry, layouts, desk and door positions. Return the same full atlas composition, opaque.",
+    "v5_recreation_prompt": "Edit this recreation environment atlas for a realistic life simulation game. Preserve EXACT canvas size, four panel boundaries, camera, every floor plan, tables, chairs, gym equipment, walls, entrances and labels because their coordinates already match game collision. Remove EVERY human figure from ALL panels: exterior pedestrians, cafe customers, gym users, receptionist, seated chess players, poker players, traders, lounge customers, all tiny figures and pictures of people. Naturally reconstruct empty chairs and floors beneath them. No human figures remain. The engine will add new realistic animated male/female characters as separate objects. Upgrade architecture and furnishing to realistic architectural visualization, natural wood stone glass metal fabric and believable scale, not cartoon/pixel art. Preserve exact furniture geometry and positions, labels and panel composition. Opaque output, no new people.",
+    "v5_objects_prompt": "Precisely edit this production game furniture/material atlas. Remove the single seated human at the computer desk in the upper-left STARTER HOME room. Replace only their body/head with the naturally visible empty office chair and desk/floor behind it. Remove any human portraits if present, replacing with landscape art. Preserve exact full canvas, panel boundaries, ALL isolated object sprites and material tiles in the bottom half, object locations, sizes, outlines and the cream background RGB. All bottom-half atlas coordinates are consumed directly by the game and must not change at all. No new humans. Return the entire atlas.",
+    "v5_props_prompt": "Use case: photorealistic-natural. Production transparent game prop atlas for realistic 2D life simulation. Exactly 3 columns and 2 rows, six isolated objects centered inside six equal cells with generous clear transparent margins. True alpha zero background outside every object, NO gray haze, NO glow, NO cast shadows, NO scenery, NO people, no labels or grid. Orthographic elevated front RPG view consistent with realistic architectural model buildings. Natural realistic 3D PBR render, restrained daylight, believable materials, not cartoon, not pixel art. Row1: one leafy mature compact urban deciduous tree with visible brown trunk and realistic clustered foliage; one public park bench with wood slats and metal legs; one rectangular planted flowerbed with stone border and real flowering plants. Row2: one black urban street lamp, single lantern, warm glass; one small round two-tier stone fountain with clear water jets; one slim black traffic signal post with two circular red/green signal lamps. Every object entirely inside its own cell, bottom base aligned near bottom center. Individual sprites no overlap or cell intrusion. Same elevated front camera and natural light.",
+    "v5_portraits_prompt": "Use case: identity-preserve. Create a high-resolution portrait atlas of the SAME two adults from this character sprite reference. Preserve their exact facial identity, medium brown skin, hair, clothing colors, age and realistic human proportions. Exactly TWO separate waist-up portraits side by side, male on left, female on right, each centered within one equal half of a landscape canvas, fully contained with generous empty margins and no overlap. Male short textured black hair, navy blazer, cream open-collar shirt; female dark hair tied back, teal blazer, cream shirt. Both looking toward camera with calm approachable expression. Realistic rendered game characters, detailed natural faces, no pixel art or cartoon. Truly transparent background alpha zero outside silhouettes, no glow or smoky colored haze, no ground, no text. These portraits must match the playable male and female sprites, not introduce new people."
+  },
+  "integration": "The generated PNG files were exported as WebP for the game. People, building and prop alpha bounds are read into engine atlas regions without clipping to equal cell boundaries. Portraits use separate detailed images. Edited rooms retain layout coordinates and have no painted crowds. All 35 NPCs use the same two new male/female base appearances. This is realistic 2D artwork; no 3D mesh simulation is introduced."
+}
