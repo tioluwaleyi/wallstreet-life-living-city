@@ -40,14 +40,13 @@ func show_conversation(person: Dictionary) -> void:
         _:_button("Chat about college and careers",func():_chat(person))
     _button("End conversation",func():_close())
 func _chat(person: Dictionary) -> void:
-    var rewarded: bool=GameState.claim_daily("chat_"+str(person.get("id","peer")),0,0)
-    if rewarded:
-        GameState.network=mini(100,GameState.network+2)
-        GameState.advance_time(15)
-        GameState.record_activity("chat")
+    var outcome: Dictionary=GameState.reward_chat(str(person.get("id","peer")))
     _open()
     _label(str(person.get("name","Classmate"))+": Try a class, visit the lab, then stop by the recruitment office. Come back and tell me how it went.")
-    _label("+2 Network, 15 minutes." if rewarded else "You already caught up today. More conversation is welcome; the daily network reward has been collected.")
+    match str(outcome.reason):
+        "":_label("+%d Network, 15 minutes. Networking chats left today: %d."%[GameState.CHAT_NETWORK_REWARD,int(outcome.remaining)])
+        "already":_label("You already caught up with this person today. More conversation is welcome; their daily network reward has been collected.")
+        _:_label("You've had %d networking chats today, the daily limit. Conversations still help your goals; Network grows again tomorrow."%GameState.CHAT_REWARDS_PER_DAY)
     _button("Continue exploring",func():_close())
 func show_cafe_menu(receipt: String="") -> void:
     _open()
@@ -149,8 +148,8 @@ func show_residence(message: String="") -> void:
     _label("STUDENT RESIDENCE")
     if message!="":_label(message)
     _button("Sleep eight hours · $5 utilities",func():
-        if GameState.money<5:show_residence("You need $5 for utilities.");return
-        GameState.money-=5
+        # Utilities are a bill: charged even when cash is short (overdraft, then debt), so sleep is never blocked.
+        GameState.pay_bill(5)
         GameState.energy=100
         GameState.stress=maxi(0,GameState.stress-25)
         GameState.advance_time(480)
@@ -163,6 +162,10 @@ func show_journal() -> void:
     _portrait(GameState.player_gender,GameState.player_name+" · "+GameState.player_gender.capitalize(),GameState.player_outfit)
     _label("Explore a campus, complete a lesson, meet a recruiter, work a shift, and practice at the Mind Sports Club.")
     _label("Rooms visited: %d · Lessons completed: %d · Arithmetic best: %d · Poker practice chips: %d"%[GameState.visited.size(),int(GameState.progress.get("lessons",0)),int(GameState.progress.get("best_math",0)),int(GameState.progress.get("poker_chips",200))])
+    _label("Cash $%d · Debt $%d%s"%[GameState.money,GameState.debt," · OVERDRAWN %d day(s)"%GameState.days_overdrawn if GameState.is_overdrawn() else ""])
+    _label("SEMESTER REPORTS")
+    if GameState.semester_history.is_empty():_label("No semester completed yet. Each semester lasts 14 game days.")
+    for report in GameState.semester_history:_label(str(report.summary))
     _button("Return to game",func():_close())
 
 func person_gender(person: Dictionary) -> String:

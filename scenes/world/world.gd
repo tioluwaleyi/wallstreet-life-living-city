@@ -47,6 +47,7 @@ func _ready() -> void:
     ui.set_script(load("res://scripts/town_ui.gd"))
     add_child(ui)
     ui.call("setup", self)
+    GameState.finance_notice.connect(_say)
     if GameState.started:
         restore_location()
     else:
@@ -62,12 +63,12 @@ func _process(delta: float) -> void:
     GameState.tick(delta)
     GameState.player_position = player.global_position
     if Input.is_action_just_pressed("save_game"):
-        _say("Game saved." if GameState.save_game() else "Save failed.")
+        _remember_navigation()
+        _say(ui.call("save_message",GameState.save_game()))
     if Input.is_action_just_pressed("load_game"):
-        if GameState.load_game():
-            restore_location()
-            _say("Game loaded.")
-        else: _say("No valid save found.")
+        var loaded: bool=GameState.load_game()
+        if loaded: restore_location()
+        _say(ui.call("load_message",loaded))
     var nearby := _nearest_place()
     if Input.is_action_just_pressed("interact") and not nearby.is_empty():
         _interact(nearby)
@@ -176,13 +177,13 @@ func _interact(p: Dictionary) -> void:
                 _say("Cooked a meal: -$4, +20 Energy.")
             else: _say("Need $4 for ingredients.")
         "sleep":
-            if GameState.money >= 5:
-                GameState.money -= 5
-                GameState.energy = 100
-                GameState.stress = maxi(0,GameState.stress-25)
-                GameState.advance_time(480)
-                _say("Slept 8 hours: full Energy, -25 Stress, $5 utilities.")
-            else: _say("Need $5 for utilities.")
+            # Home utilities are a bill, so sleeping is never blocked by low cash.
+            GameState.pay_bill(5)
+            GameState.energy = 100
+            GameState.stress = maxi(0,GameState.stress-25)
+            GameState.advance_time(480)
+            if GameState.is_overdrawn(): _say("Slept 8 hours: full Energy, -25 Stress. $5 utilities charged to your overdraft ($%d)." % GameState.money)
+            else: _say("Slept 8 hours: full Energy, -25 Stress, $5 utilities.")
         "librarian": _say("Librarian: Study for GPA, build your network, then find an internship.")
         "study":
             if GameState.energy < 10: _say("Too tired to study.")
@@ -312,6 +313,8 @@ func restore_location() -> void:
     _update_camera()
     player.get_node("Camera2D").reset_smoothing()
     _refresh_hud()
+    # A loaded profile may carry an unread semester report.
+    ui.call_deferred("show_pending_summary")
 
 func _update_camera() -> void:
     if not layouts.has(GameState.location): return
@@ -361,7 +364,8 @@ func _leave() -> void:
     _move_to(destination.location,Vector2(destination.at[0],destination.at[1]))
 
 func _refresh_hud() -> void:
-    info.text = "DAY %d  %s  $%d  Energy %d/100  Stress %d\n%s | GPA %.2f | Knowledge %d | Network %d | Rep %d" % [GameState.day, GameState.display_time(), GameState.money, GameState.energy, GameState.stress, GameState.career, GameState.gpa, GameState.knowledge, GameState.network, GameState.reputation]
+    var cash: String = ("OVERDRAWN $%d" if GameState.is_overdrawn() else "$%d") % GameState.money
+    info.text = "DAY %d  %s  %s  Energy %d/100  Stress %d\n%s | GPA %.2f | Knowledge %d | Network %d | Rep %d" % [GameState.day, GameState.display_time(), cash, GameState.energy, GameState.stress, GameState.career, GameState.gpa, GameState.knowledge, GameState.network, GameState.reputation]
     var nearby := _nearest_place()
     prompt.text = "[E] " + str(nearby.name) + " | Esc: settings" if not nearby.is_empty() else "WASD: move | E: enter / talk | Click: building | B: decorate | M: map"
     ui.call("set_location_title",layouts.get(GameState.location,{}).get("title","Wallstreet Life"))
@@ -380,10 +384,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
         if ui.get("modal_open") and GameState.started: ui.call("_close")
         elif GameState.started: ui.call("show_pause")
         get_viewport().set_input_as_handled()
-    elif event.physical_keycode == KEY_Q and GameState.started:
+    elif event.physical_keycode == KEY_Q and GameState.started and not ui.get("modal_open"):
         ui.call("show_goals")
         get_viewport().set_input_as_handled()
-    elif event.physical_keycode == KEY_J and GameState.started:
+    elif event.physical_keycode == KEY_J and GameState.started and not ui.get("modal_open"):
         ui.call("show_journal")
         get_viewport().set_input_as_handled()
     elif event.physical_keycode == KEY_M and GameState.started and not ui.get("modal_open"):

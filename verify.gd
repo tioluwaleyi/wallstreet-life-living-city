@@ -3,6 +3,7 @@ var world: Node
 var state: Node
 var failures: Array[String] = []
 var shape := RectangleShape2D.new()
+var guard := preload("res://tests/test_guard.gd").new()
 func _initialize() -> void:
     call_deferred("run_checks")
 func check(ok: bool, message: String) -> void:
@@ -37,6 +38,7 @@ func flood(layout: Dictionary, step_value: float) -> Dictionary:
     return seen
 func run_checks() -> void:
     shape.size = Vector2(14,12)
+    if not guard.begin(self, "verify"): return
     state = root.get_node("GameState")
     world = load("res://scenes/world/world.tscn").instantiate()
     root.add_child(world)
@@ -126,11 +128,11 @@ func run_checks() -> void:
         check(is_equal_approx(minutes,state.minutes),screen+" pauses time")
         world.ui.call("_close")
     state.save_settings()
-    check(FileAccess.file_exists(state.SETTINGS_PATH),"settings persisted")
+    check(FileAccess.file_exists(state.settings_path),"settings persisted")
     for asset in DirAccess.get_files_at("res://art"):
         if asset.ends_with(".webp"):check(load("res://art/"+asset) is Texture2D,"texture "+asset)
     print("RESULT: ",failures.size()," failures")
     world.queue_free()
     await process_frame
-    quit(0 if failures.is_empty() else 1)
+    guard.finish(self, failures.size())
 

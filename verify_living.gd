@@ -2,6 +2,8 @@ extends SceneTree
 var state: Node
 var world: Node
 var failures: Array[String]=[]
+var guard := preload("res://tests/test_guard.gd").new()
+const ART := preload("res://scripts/character_art.gd")
 func _initialize() -> void:call_deferred("test")
 func check(ok: bool,label: String) -> void:
     print("PASS " if ok else "FAIL ",label)
@@ -13,14 +15,20 @@ func find_button(node: Node,caption: String) -> Button:
         if found!=null:return found
     return null
 func test() -> void:
+    if not guard.begin(self,"living"):return
     state=root.get_node("GameState")
     world=load("res://scenes/world/world.tscn").instantiate();root.add_child(world)
     await process_frame
     world.ui.selected_name="Morgan";world.ui.selected_gender="female";world.ui.selected_outfit="burgundy"
     world.ui.call("_start","casual")
     check(state.player_name=="Morgan" and state.player_gender=="female" and state.player_outfit=="burgundy","new game stores chosen identity and outfit")
-    await physics_frame
-    check(world.player.material is ShaderMaterial,"playable sprite uses selected outfit material")
+    # The player applies its outfit in _physics_process. Wait (bounded) for that state change
+    # instead of assuming it happened within one awaited frame.
+    var outfit_applied:=false
+    for i in range(30):
+        if world.player.shown_outfit==state.player_outfit:outfit_applied=true;break
+        await physics_frame
+    check(outfit_applied and world.player.material==ART.outfit_material("burgundy"),"playable sprite uses selected outfit material")
     var original_money: int=state.money
     var original_day: int=state.day
     world.ui.call("show_wardrobe")
@@ -85,17 +93,17 @@ func test() -> void:
     check(world.lighting.color!=noon,"outdoor lighting changes at night")
     world.call("_move_to","moonbean",Vector2(0,130));world.call("_update_lighting")
     check(world.lighting.color==Color.WHITE,"interiors remain lit after dark")
-    # Simulate a previous v5 profile inside this test's isolated user-data directory.
+    # Simulate a previous v5 profile. test_guard redirected both paths into this suite's temp folder.
     state.save_game()
-    var legacy: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(state.SAVE_PATH))
+    var legacy: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(state.save_path))
     legacy.version=8;legacy.erase("player_name");legacy.erase("player_outfit");legacy.player_gender="female";legacy.money=777
     var old_path: String=state.previous_save_path()
     DirAccess.make_dir_recursive_absolute(old_path.get_base_dir())
     var file:=FileAccess.open(old_path,FileAccess.WRITE);file.store_string(JSON.stringify(legacy));file.close()
-    var current: String=ProjectSettings.globalize_path(state.SAVE_PATH)
-    DirAccess.remove_absolute(current)
+    check(guard.production_problem()=="","v5 import test uses only isolated files")
+    DirAccess.remove_absolute(state.save_path)
     check(state.has_save() and state.load_game() and state.money==777 and state.player_gender=="female" and state.player_outfit=="original","v5 fallback import preserves old progress and gender")
     check(FileAccess.file_exists(old_path),"import leaves the v5 save intact")
-    check(state.save_game() and FileAccess.file_exists(state.SAVE_PATH),"imported profile saves separately as v6")
+    check(state.save_game() and FileAccess.file_exists(state.save_path),"imported profile saves separately as v6")
     print("LIVING CITY RESULT: ",failures.size()," failures")
-    quit(0 if failures.is_empty() else 1)
+    guard.finish(self,failures.size())

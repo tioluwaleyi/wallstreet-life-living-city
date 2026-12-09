@@ -4,6 +4,7 @@ var selected_outfit := "original"
 var selected_gender := "male"
 const CHARACTER_ART=preload("res://scripts/character_art.gd")
 var modal_open := false
+var summary_showing := false
 var backdrop: ColorRect
 var card: PanelContainer
 var column: VBoxContainer
@@ -66,6 +67,10 @@ func setup(owner: Node2D) -> void:
     GameState.semester_finished.connect(_semester_summary)
 
 func _open() -> void:
+    # Switching from the summary to another screen (e.g. J or the pause menu) also marks it read.
+    if summary_showing:
+        summary_showing = false
+        GameState.acknowledge_summary()
     modal_open = true
     GameState.input_locked = true
     backdrop.visible = true
@@ -78,6 +83,13 @@ func _close() -> void:
     modal_open = false
     GameState.input_locked = false
     backdrop.visible = false
+    # Closing the summary (Continue or Esc) marks it read; it stays in the journal.
+    if summary_showing:
+        summary_showing = false
+        GameState.acknowledge_summary()
+    # A semester that ended while another screen was open is shown as soon as that screen closes.
+    if GameState.pending_summary != "":
+        call_deferred("show_pending_summary")
 
 func _label(message: String) -> void:
     var label := Label.new()
@@ -112,7 +124,7 @@ func show_start() -> void:
     _button("Start at City University",func(): _start("casual"))
     _button("Settings",func(): show_settings())
     if GameState.has_save():
-        _button("Load Existing Save" if FileAccess.file_exists(GameState.SAVE_PATH) else "Load v5 save",func(): _load_existing())
+        _button("Load Existing Save" if FileAccess.file_exists(GameState.save_path) else "Load v5 save",func(): _load_existing())
 
 func _start(path: String) -> void:
     GameState.new_game(path,selected_gender,selected_name,selected_outfit)
@@ -124,13 +136,26 @@ func _load_existing() -> void:
         world.call("restore_location")
         _close()
     else:
-        _label("Save invalid or unreadable.")
+        _label("Could not load: " + GameState.last_load_error)
+
+## Shown by the HUD, pause menu and F5 so save problems are never silent.
+func save_message(ok: bool) -> String:
+    if not ok: return "Save failed: " + GameState.last_save_error
+    if GameState.last_damaged_copy != "": return "Saved. The previous save file was damaged; a copy was kept at " + GameState.last_damaged_copy
+    return "Game saved."
+
+func load_message(ok: bool) -> String:
+    if not ok: return "Load failed: " + GameState.last_load_error
+    if not GameState.last_load_warnings.is_empty(): return "Game loaded with %d repaired value(s): %s" % [GameState.last_load_warnings.size(), GameState.last_load_warnings[0]]
+    return "Game loaded."
 
 func show_trading() -> void:
     _open()
     _label("STOCK EXCHANGE — SIMULATED MARKET")
     _label("Share price $%.2f | Owned %d/10 | Cash $%d" % [GameState.stock_price,GameState.shares,GameState.money])
     _label("Last day P&L: $%.2f | Market value: $%.2f" % [GameState.last_pnl,float(GameState.shares)*GameState.stock_price])
+    if GameState.shares > 0:
+        _label("Average cost $%.2f per share | Unrealised P&L $%+.2f" % [GameState.cost_basis/GameState.shares, float(GameState.shares)*GameState.stock_price-GameState.cost_basis])
     _label("Price changes each new day using a seeded geometric random walk. No short selling or leverage.")
     _button("Buy 1 Share",func(): _execute(1))
     _button("Sell 1 Share",func(): _execute(-1))
@@ -141,13 +166,21 @@ func _execute(qty: int) -> void:
     show_trading()
     _label(result)
 
-func _semester_summary(summary: String) -> void:
+func _semester_summary(_summary: String) -> void:
+    # If a screen is open (sleep, lesson, shop), that screen keeps control and the
+    # summary appears when it closes (see _close). It is never overwritten.
+    if not modal_open: show_pending_summary()
+
+func show_pending_summary() -> void:
+    if modal_open or GameState.pending_summary == "" or not GameState.started: return
     _open()
+    summary_showing = true
     _label("END OF SEMESTER")
-    _label(summary)
+    _label(GameState.pending_summary)
     _label("Knowledge %d | Network %d | Reputation %d | Stress %d | Debt $%d" % [GameState.knowledge,GameState.network,GameState.reputation,GameState.stress,GameState.debt])
     if GameState.semester == 9:
         _label("Graduated! Visit the Investment Bank for an internship.")
+    _label("All semester reports stay in your Life & career journal [J].")
     _button("Continue",func(): _close())
 
 
@@ -283,12 +316,13 @@ func show_pause() -> void:
     _button("Save game",func():
         GameState.player_position = world.player.global_position
         world.call("_remember_navigation")
-        _label("Saved." if GameState.save_game() else "Save failed."))
+        _label(save_message(GameState.save_game())))
     _button("Load game",func():
         if GameState.load_game():
             world.call("restore_location")
             _close()
-        else: _label("No save for this build yet."))
+            world.call("_say",load_message(true))
+        else: _label(load_message(false)))
     _label("WASD or arrows: move · E: use / enter · M: city map · Esc: pause/settings · F5: save · F9: load")
 
 func show_settings() -> void:

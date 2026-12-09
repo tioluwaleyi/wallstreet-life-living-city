@@ -2,11 +2,13 @@ extends SceneTree
 var world: Node
 var state: Node
 var failures: Array[String]=[]
+var guard := preload("res://tests/test_guard.gd").new()
 func _initialize() -> void:call_deferred("test")
 func check(ok: bool,message: String) -> void:
     print("PASS " if ok else "FAIL ",message)
     if not ok:failures.append(message)
 func test() -> void:
+    if not guard.begin(self,"gameplay"):return
     state=root.get_node("GameState")
     world=load("res://scenes/world/world.tscn").instantiate();root.add_child(world)
     await process_frame
@@ -117,5 +119,5 @@ func test() -> void:
     state.progress={}
     check(state.load_game() and state.progress.get("last_order","")=="Latte" and state.progress.get("gym_until",0)==7,"orders, membership and best scores survive load")
     print("GAMEPLAY RESULT: ",failures.size()," failures")
-    world.queue_free();await process_frame;quit(0 if failures.is_empty() else 1)
+    world.queue_free();await process_frame;guard.finish(self,failures.size())
 

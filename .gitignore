@@ -1,3 +1,41 @@
-# Godot 4+ specific ignores
+# Godot 4 import cache and editor state (regenerated on import)
 .godot/
 /android/
+
+# Export output and build artifacts
+/build/
+/builds/
+/export/
+*.pck
+*.zip
+*.apk
+*.aab
+*.exe
+*.dmg
+*.x86_64
+
+# Export credentials (Godot 4 keeps these under .godot/, listed for safety)
+export_credentials.cfg
+
+# Test runner output (the runner writes to %TEMP% by default)
+/test_output/
+*.tmp
+*.log
+
+# Local secrets, never commit
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

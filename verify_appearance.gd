@@ -2,6 +2,7 @@ extends SceneTree
 var world: Node
 var state: Node
 var failures: Array[String]=[]
+var guard := preload("res://tests/test_guard.gd").new()
 func _initialize() -> void:call_deferred("test")
 func check(ok: bool,message: String) -> void:
     print("PASS " if ok else "FAIL ",message)
@@ -13,6 +14,7 @@ func find_button(node: Node,caption: String) -> Button:
         if found!=null:return found
     return null
 func test() -> void:
+    if not guard.begin(self,"appearance"):return
     state=root.get_node("GameState")
     world=load("res://scenes/world/world.tscn").instantiate();root.add_child(world)
     await process_frame
@@ -62,4 +64,4 @@ func test() -> void:
     var pixels:=sheet.get_image()
     check(pixels.get_pixel(0,0).a==0,"character atlas has real transparent background")
     print("APPEARANCE RESULT: ",failures.size()," failures")
-    quit(0 if failures.is_empty() else 1)
+    guard.finish(self,failures.size())

@@ -1,9 +1,20 @@
 extends Node
 signal changed
 signal semester_finished(summary: String)
+## Emitted for money events the player should see (overdraft, bills added to debt).
+signal finance_notice(message: String)
+const SaveValidator := preload("res://scripts/save_validator.gd")
+const SaveStore := preload("res://scripts/save_store.gd")
+const Finance := preload("res://scripts/finance.gd")
+# Production locations. Code should read save_path / settings_path, which tests redirect.
 const SAVE_PATH := "user://wallstreet_living_save.json"
-const VERSION := 9
+const SETTINGS_PATH := "user://wallstreet_settings.cfg"
+const DATA_DIR_ARG := "--wl-data-dir="
+const VERSION := 10
 const DAY_SPEED := 1440.0 / 5400.0
+const CHAT_REWARDS_PER_DAY := 3
+const CHAT_NETWORK_REWARD := 2
+const DEFAULT_SETTINGS := {"markers":true,"city_zoom":1.0,"move_speed":170.0,"fullscreen":true}
 var rng := RandomNumberGenerator.new()
 var player_name := "Alex"
 var player_outfit := "original"
@@ -34,24 +45,57 @@ var cost_basis := 0.0
 var price_seed := 2048
 var trading_day := 1
 var pending_summary := ""
+var semester_history: Array = []
+var days_overdrawn := 0
 var input_locked := false
 var navigation: Dictionary = {}
 var progress: Dictionary = {}
-var settings: Dictionary = {"markers":true,"city_zoom":1.0,"move_speed":170.0,"fullscreen":true}
-const SETTINGS_PATH := "user://wallstreet_settings.cfg"
+var settings: Dictionary = DEFAULT_SETTINGS.duplicate()
+# Where this session reads and writes. Empty data_dir_override means the real user:// profile.
+var save_path := SAVE_PATH
+var settings_path := SETTINGS_PATH
+var data_dir_override := ""
+# Results of the last load/save, for UI messages.
+var last_load_error := ""
+var last_load_warnings: Array = []
+var last_save_error := ""
+var last_damaged_copy := ""
+var _layouts: Dictionary = {}
+var _towns: Dictionary = {}
+
 func _ready() -> void:
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with(DATA_DIR_ARG): data_dir_override = arg.trim_prefix(DATA_DIR_ARG)
+    if data_dir_override != "": use_data_dir(data_dir_override)
+    else: load_settings()
+    if DisplayServer.get_name() != "headless":
+        DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+
+## Redirects saves, settings and the v5 import location into an absolute folder.
+## Used by tests and tools so they never touch the player's real profile.
+func use_data_dir(dir: String) -> void:
+    data_dir_override = dir
+    DirAccess.make_dir_recursive_absolute(dir)
+    save_path = dir.path_join("wallstreet_living_save.json")
+    settings_path = dir.path_join("wallstreet_settings.cfg")
+    load_settings()
+
+func is_using_production_data() -> bool:
+    return data_dir_override == ""
+
+func load_settings() -> void:
+    settings = DEFAULT_SETTINGS.duplicate()
     var config := ConfigFile.new()
-    if config.load(SETTINGS_PATH) == OK:
+    if config.load(settings_path) == OK:
         for key in settings:
             settings[key] = config.get_value("settings",key,settings[key])
     settings.city_zoom = clampf(float(settings.city_zoom),0.75,1.25)
     settings.move_speed = clampf(float(settings.move_speed),100,240)
-    if DisplayServer.get_name() != "headless":
-        DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+
 func save_settings() -> void:
     var config := ConfigFile.new()
     for key in settings: config.set_value("settings",key,settings[key])
-    config.save(SETTINGS_PATH)
+    config.save(settings_path)
 
 
 func new_game(selected: String,gender: String="male",display_name: String="Alex",outfit: String="original") -> void:
@@ -83,6 +127,8 @@ func new_game(selected: String,gender: String="male",display_name: String="Alex"
     price_seed = 2048
     trading_day = 1
     pending_summary = ""
+    semester_history = []
+    days_overdrawn = 0
     input_locked = false
     navigation = {}
     progress = {"gym_until":0,"rewards":{},"best_math":0,"poker_chips":200,"lessons":0}
@@ -106,122 +152,142 @@ func tick(delta: float) -> void:
 func _new_day() -> void:
     day += 1
     semester_days += 1
-    money -= 12 if path == "ivy" else 6
+    var notices: Array[String] = []
+    var bill := Finance.charge_bill(money, debt, Finance.living_cost(path))
+    money = bill.money
+    debt = bill.debt
+    if int(bill.to_debt) > 0:
+        notices.append("Living costs of $%d were added to your debt (overdraft limit $%d)." % [bill.to_debt, Finance.OVERDRAFT_LIMIT])
     stress = clampi(stress + (3 if path == "ivy" else 1), 0, 100)
+    var overdraft := Finance.overdraft_day(money, days_overdrawn)
+    days_overdrawn = overdraft.days_overdrawn
+    stress = clampi(stress + int(overdraft.stress), 0, 100)
+    reputation = clampi(reputation + int(overdraft.reputation), 0, 100)
+    if str(overdraft.message) != "": notices.push_front(overdraft.message)
+    _prune_daily_rewards()
     var old_value := float(shares) * stock_price
     # Fixed seed makes the price sequence reproducible for a given save state.
     var shock := rng.randfn(0.0, 1.0)
     stock_price = clampf(stock_price * exp((-0.5 * 0.025 * 0.025) + 0.025 * shock), 1.0, 100000.0)
     last_pnl = float(shares) * stock_price - old_value
     trading_day = day
+    if not notices.is_empty(): finance_notice.emit(" ".join(notices))
     if semester_days >= 14 and semester <= 8:
         _finish_semester()
+
+## Daily reward claims only matter for the current day, so older entries are dropped.
+func _prune_daily_rewards() -> void:
+    var rewards: Dictionary = progress.get("rewards",{})
+    for key in rewards.keys():
+        if int(rewards[key]) < day: rewards.erase(key)
 
 func _finish_semester() -> void:
     var quality := clampf(2.0 + float(knowledge) * 0.11 + float(network) * 0.006 - float(stress) * 0.012, 0.0, 4.0)
     gpa = clampf((gpa * float(semester - 1) + quality) / float(semester), 0.0, 4.0)
     credits += 15 if quality >= 2.0 else 8
     pending_summary = "Semester %d/8 complete! Term GPA %.2f | Cumulative GPA %.2f | Credits %d | Living costs deducted daily." % [semester, quality, gpa, credits]
+    semester_history.append({"semester":semester,"day":day,"term_gpa":snappedf(quality,0.01),"gpa":snappedf(gpa,0.01),"credits":credits,"summary":pending_summary})
     semester += 1
     semester_days = 0
     semester_finished.emit(pending_summary)
+
+## Called when the player dismisses the end-of-semester screen. The report stays in semester_history.
+func acknowledge_summary() -> void:
+    pending_summary = ""
+
+## Bills are always charged: cash first, then overdraft, then debt. Returns Finance.charge_bill's result.
+func pay_bill(amount: int) -> Dictionary:
+    var bill := Finance.charge_bill(money, debt, amount)
+    money = bill.money
+    debt = bill.debt
+    return bill
+
+func is_overdrawn() -> bool:
+    return money < 0
 
 func is_open(place: Dictionary) -> bool:
     var hours: Array = place.get("hours", [0,24])
     return minutes >= float(hours[0]) * 60.0 and minutes < float(hours[1]) * 60.0
 
 func trade(quantity: int) -> String:
-    if quantity == 0:
-        return "Choose Buy or Sell."
-    if quantity > 0 and (shares + quantity > 10 or money < int(ceil(stock_price * quantity))):
-        return "Trade rejected: maximum 10 shares or insufficient cash."
-    if quantity < 0 and shares < -quantity:
-        return "Cannot sell more shares than you own."
-    if quantity > 0:
-        money -= int(ceil(stock_price * quantity))
-    else:
-        money += int(floor(stock_price * float(-quantity)))
-    shares += quantity
-    return "%s 1 share at $%.2f. Holdings %d/10." % ["Bought" if quantity > 0 else "Sold", stock_price, shares]
+    var result := Finance.trade(quantity, money, shares, stock_price, cost_basis)
+    if result.ok:
+        money = result.money
+        shares = result.shares
+        cost_basis = result.cost_basis
+    return result.message
+
+func _content() -> void:
+    if _layouts.is_empty(): _layouts = JSON.parse_string(FileAccess.get_file_as_string("res://data/layouts.json"))
+    if _towns.is_empty(): _towns = JSON.parse_string(FileAccess.get_file_as_string("res://data/towns.json"))
+
+func validate_save_text(text: String) -> Dictionary:
+    _content()
+    return SaveValidator.validate_text(text, VERSION, _layouts, _towns)
 
 func save_game() -> bool:
-    var data := {"player_name":player_name,"player_outfit":player_outfit,"player_gender":player_gender,"version": VERSION, "path": path, "started": started, "money": money, "debt": debt, "energy": energy, "knowledge": knowledge, "network": network, "reputation": reputation, "stress": stress, "career": career, "day": day, "minutes": minutes, "location": location, "player_x": player_position.x, "player_y": player_position.y, "semester": semester, "semester_days": semester_days, "gpa": gpa, "credits": credits, "visited": visited, "stock_price": stock_price, "shares": shares, "cost_basis": cost_basis, "last_pnl": last_pnl, "price_seed": price_seed, "rng_state": rng.state, "trading_day": trading_day, "pending_summary": pending_summary, "navigation": navigation, "progress": progress}
-    var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-    if file == null: return false
-    file.store_string(JSON.stringify(data, "  "))
-    file.close()
-    return true
+    var data := {"player_name":player_name,"player_outfit":player_outfit,"player_gender":player_gender,"version": VERSION, "path": path, "started": started, "money": money, "debt": debt, "energy": energy, "knowledge": knowledge, "network": network, "reputation": reputation, "stress": stress, "career": career, "day": day, "minutes": minutes, "location": location, "player_x": player_position.x, "player_y": player_position.y, "semester": semester, "semester_days": semester_days, "gpa": gpa, "credits": credits, "visited": visited, "stock_price": stock_price, "shares": shares, "cost_basis": cost_basis, "last_pnl": last_pnl, "price_seed": price_seed, "rng_state": rng.state, "trading_day": trading_day, "pending_summary": pending_summary, "semester_history": semester_history, "days_overdrawn": days_overdrawn, "navigation": navigation, "progress": progress}
+    var result := SaveStore.write_atomic(save_path, JSON.stringify(data, "  "), func(text: String) -> bool: return validate_save_text(text).ok)
+    last_save_error = result.error
+    last_damaged_copy = result.damaged_copy
+    return result.ok
 
+## Loads the profile (or the read-only v5 profile if no current save exists).
+## Nothing is applied unless the whole file validates; the file itself is never modified.
 func load_game() -> bool:
-    var source: String=SAVE_PATH if FileAccess.file_exists(SAVE_PATH) else previous_save_path()
-    if not FileAccess.file_exists(source):return false
-    var file := FileAccess.open(source, FileAccess.READ)
-    if file == null: return false
-    var parsed: Variant = JSON.parse_string(file.get_as_text())
-    file.close()
-    if typeof(parsed) != TYPE_DICTIONARY: return false
-    var d: Dictionary = parsed
-    var version := int(d.get("version", 0))
-    if version not in [8,VERSION]: return false
-    set_identity(str(d.get("player_name","Alex")),str(d.get("player_gender","male")),str(d.get("player_outfit","original")))
-    player_gender = "female" if str(d.get("player_gender","male"))=="female" else "male"
-    if version == 1:
-        # v0.6 had two interior flags plus a district, and no college economy.
-        var legacy_location := "maple"
-        if bool(d.get("inside_library", false)): legacy_location = "library"
-        elif bool(d.get("inside_exchange", false)): legacy_location = "exchange"
-        elif str(d.get("district", "maple")) == "wall": legacy_location = "wall"
-        d["location"] = legacy_location
-        d["day"] = d.get("day_count", 1)
-        d["path"] = "casual"
-        d["started"] = true
-        d["semester"] = 9 if str(d.get("career", "")) == "Junior Analyst" else 1
-    # v0.7 stored two separate outdoor maps. Convert to global city coordinates.
-    if version <= 2:
-        var old_loc := str(d.get("location", "maple"))
-        if old_loc == "wall":
-            d["player_x"] = float(d.get("player_x",0)) + 1120.0
-            d["location"] = "city"
-        elif old_loc == "maple": d["location"] = "city"
-    path = "ivy" if str(d.get("path", "casual")) == "ivy" else "casual"
-    started = bool(d.get("started", true))
-    money = clampi(int(d.get("money", 250)), -1000000, 10000000)
-    debt = clampi(int(d.get("debt", 0)), 0, 10000000)
-    energy = clampi(int(d.get("energy", 75)), 0, 100)
-    knowledge = clampi(int(d.get("knowledge", 0)), 0, 10000)
-    network = clampi(int(d.get("network", 5)), 0, 100)
-    reputation = clampi(int(d.get("reputation", 0)), 0, 100)
-    stress = clampi(int(d.get("stress", 5)), 0, 100)
-    career = str(d.get("career", "College Student"))
-    if career not in ["College Student", "Intern", "Junior Analyst", "Analyst", "Associate"]: career = "College Student"
-    day = clampi(int(d.get("day", 1)), 1, 100000)
-    minutes = clampf(float(d.get("minutes", 540.0)), 0.0, 1439.99)
-    location = str(d.get("location", "maple"))
-    var layouts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/layouts.json"))
-    if not layouts.has(location): location = "apartment"
-    var layout: Dictionary = layouts[location]
-    var candidate := Vector2(float(d.get("player_x",0)),float(d.get("player_y",0)))
-    var size := Vector2(layout.size[0],layout.size[1])
-    var limits := Rect2(-size/2,size)
-    player_position = candidate if is_finite(candidate.x) and is_finite(candidate.y) and limits.has_point(candidate) else Vector2(layout.spawn[0],layout.spawn[1])
-    progress = d.get("progress",{}) if d.get("progress",{}) is Dictionary else {}
-    navigation = d.get("navigation",{}) if d.get("navigation",{}) is Dictionary else {}
-    semester = clampi(int(d.get("semester", 1)), 1, 9)
-    semester_days = clampi(int(d.get("semester_days", 0)), 0, 13)
-    gpa = clampf(float(d.get("gpa", 2.5)), 0.0, 4.0)
-    credits = clampi(int(d.get("credits", 0)), 0, 200)
-    visited = d.get("visited", {}) if typeof(d.get("visited", {})) == TYPE_DICTIONARY else {}
-    stock_price = clampf(float(d.get("stock_price", 100.0)), 1.0, 100000.0)
-    shares = clampi(int(d.get("shares", 0)), 0, 10)
-    cost_basis = maxf(0.0, float(d.get("cost_basis", 0.0)))
-    last_pnl = clampf(float(d.get("last_pnl", 0.0)), -1000000.0, 1000000.0)
-    price_seed = clampi(int(d.get("price_seed", 2048)), 1, 2147483647)
-    rng.seed = price_seed
-    if version >= 2: rng.state = maxi(1, int(d.get("rng_state", rng.state)))
-    trading_day = clampi(int(d.get("trading_day", day)), 1, day)
-    pending_summary = str(d.get("pending_summary", ""))
+    last_load_error = ""
+    last_load_warnings = []
+    var source: String = save_path if FileAccess.file_exists(save_path) else previous_save_path()
+    var file := SaveStore.read_text(source)
+    if not file.exists:
+        last_load_error = "No saved game was found."
+        return false
+    if file.error != "":
+        last_load_error = file.error
+        return false
+    var check := validate_save_text(file.text)
+    if not check.ok:
+        last_load_error = str(check.error) + " The file was left unchanged."
+        return false
+    last_load_warnings = check.warnings
+    _apply_save(check.data)
     changed.emit()
     return true
+
+func _apply_save(d: Dictionary) -> void:
+    set_identity(d.player_name, d.player_gender, d.player_outfit)
+    path = d.path
+    started = d.started
+    money = d.money
+    debt = d.debt
+    energy = d.energy
+    knowledge = d.knowledge
+    network = d.network
+    reputation = d.reputation
+    stress = d.stress
+    career = d.career
+    day = d.day
+    minutes = d.minutes
+    location = d.location
+    player_position = d.player_position
+    progress = d.progress
+    navigation = d.navigation
+    semester = d.semester
+    semester_days = d.semester_days
+    gpa = d.gpa
+    credits = d.credits
+    visited = d.visited
+    stock_price = d.stock_price
+    shares = d.shares
+    cost_basis = d.cost_basis
+    last_pnl = d.last_pnl
+    price_seed = d.price_seed
+    rng.seed = price_seed
+    if d.has_rng_state: rng.state = int(d.rng_state)
+    trading_day = d.trading_day
+    pending_summary = d.pending_summary
+    semester_history = d.semester_history
+    days_overdrawn = d.days_overdrawn
 
 func claim_daily(key: String, cash: int = 0, skill: int = 1) -> bool:
     var rewards: Dictionary=progress.get("rewards",{})
@@ -232,6 +298,24 @@ func claim_daily(key: String, cash: int = 0, skill: int = 1) -> bool:
     knowledge+=skill
     return true
 
+## One rewarded chat per NPC per day, and at most CHAT_REWARDS_PER_DAY rewarded chats in total.
+## Returns {"rewarded": bool, "reason": "" | "already" | "limit", "remaining": int}.
+func reward_chat(npc_id: String) -> Dictionary:
+    var chat_log: Dictionary=progress.get("chat_rewards",{})
+    if int(chat_log.get("day",0))!=day:chat_log={"day":day,"count":0}
+    var remaining: int=CHAT_REWARDS_PER_DAY-int(chat_log.get("count",0))
+    if int(progress.get("rewards",{}).get("chat_"+npc_id,0))==day:
+        return {"rewarded":false,"reason":"already","remaining":remaining}
+    if remaining<=0:
+        return {"rewarded":false,"reason":"limit","remaining":0}
+    claim_daily("chat_"+npc_id,0,0)
+    chat_log.count=int(chat_log.get("count",0))+1
+    progress["chat_rewards"]=chat_log
+    network=mini(100,network+CHAT_NETWORK_REWARD)
+    advance_time(15)
+    record_activity("chat")
+    return {"rewarded":true,"reason":"","remaining":remaining-1}
+
 const OUTFITS=["original","navy","teal","burgundy","charcoal"]
 func set_identity(display_name: String,gender: String,outfit: String) -> void:
     player_name=display_name.strip_edges().replace("\n"," ").replace("\r"," ").left(24)
@@ -239,9 +323,11 @@ func set_identity(display_name: String,gender: String,outfit: String) -> void:
     player_gender="female" if gender=="female" else "male"
     player_outfit=outfit if outfit in OUTFITS else "original"
 func previous_save_path() -> String:
+    if data_dir_override != "":
+        return data_dir_override.path_join("legacy_v5/wallstreet_realistic_save.json")
     return OS.get_user_data_dir().get_base_dir().path_join("Wallstreet Life - Realistic v5/wallstreet_realistic_save.json")
 func has_save() -> bool:
-    return FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(previous_save_path())
+    return FileAccess.file_exists(save_path) or FileAccess.file_exists(previous_save_path())
 func record_activity(key: String) -> void:
     if key not in ["coffee","lesson","shift","chat","arithmetic"]:return
     if int(progress.get("daily_actions",{}).get("day",0))!=day:progress.daily_actions={"day":day,"counts":{}}

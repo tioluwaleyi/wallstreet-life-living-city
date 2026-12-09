@@ -3,6 +3,7 @@ var world: Node
 var state: Node
 var failures: Array[String]=[]
 var shape := RectangleShape2D.new()
+var guard := preload("res://tests/test_guard.gd").new()
 func _initialize() -> void:
     call_deferred("test")
 func check(ok: bool, label: String) -> void:
@@ -55,6 +56,7 @@ func walk_to(goal: Vector2) -> bool:
     return world.player.global_position.distance_to(goal)<1
 func test() -> void:
     shape.size=Vector2(16,14)
+    if not guard.begin(self,"movement"):return
     state=root.get_node("GameState")
     world=load("res://scenes/world/world.tscn").instantiate()
     root.add_child(world)
@@ -102,7 +104,7 @@ func test() -> void:
             sliders+=1
     check(toggles==1 and sliders==2,"visible settings controls wired")
     var saved:=ConfigFile.new()
-    check(saved.load(state.SETTINGS_PATH)==OK,"settings reload from file")
+    check(saved.load(state.settings_path)==OK,"settings reload from file")
     world.ui.call("_close")
     world.player.set_physics_process(true)
     var before: Vector2=world.player.global_position
@@ -113,6 +115,6 @@ func test() -> void:
     print("MOVEMENT RESULT: ",failures.size()," failures")
     world.queue_free()
     await process_frame
-    quit(0 if failures.is_empty() else 1)
+    guard.finish(self,failures.size())
 
 
